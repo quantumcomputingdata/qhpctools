@@ -4,7 +4,7 @@ This repository provides a set of tools, specific to the integration of quantum 
 
 ## Scripts
 
-TThe **bin** directory contains several useful commands for working with Slurm on NERSC systems.
+The **bin** directory contains several useful commands for working with Slurm on NERSC systems.
 ```
 # Allocate some number of interactive GPUs, specified by number of nodes and GPUs per node and a time limit.
 # Note that the -G argument is number of GPUs per node, and NOT the total GPUs as with the "s" commands described below.
