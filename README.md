@@ -14,16 +14,48 @@ export PATH="$HOME/apps/qhpctools/bin:$HOME/bin"
 ## Scripts
 
 The **bin** directory contains several useful commands for working with Slurm on NERSC systems.
+
+### alloc_gpus.sh - Allocate Interactive GPU Nodes
+
+Allocates interactive GPU nodes on Perlmutter. All arguments are optional.
+
+| Argument | Description | Default |
+|----------|-------------|---------|
+| `-A account` | NERSC project account | User's default account |
+| `-N nodes` | Number of nodes | 1 |
+| `-G gpus` | GPUs per node (not total) | 4 |
+| `-t time` | Time limit (hh:mm:ss) | 00:15:00 |
+
+Examples:
+```bash
+alloc_gpus.sh                        # 1 node, 4 GPUs, 15 min, default account
+alloc_gpus.sh -t 01:00:00            # 1 node, 4 GPUs, 1 hour
+alloc_gpus.sh -N 2 -G 4 -t 00:30:00  # 2 nodes, 4 GPUs each (8 total), 30 min
+alloc_gpus.sh -A m1234 -G 2          # specific account, 2 GPUs
 ```
-# Allocate some number of interactive GPUs, specified by number of nodes and GPUs per node and a time limit.
-# Note that the -G argument is number of GPUs per node, and NOT the total GPUs as with the "s" commands described below.
-alloc_gpus.sh       # arg defaults: -t 00:15:00 -N 1 -G 4
 
-# Allocate some number of interactive CPUs, specified by number of nodes and a time limit.
-alloc_cpus.sh       # arg defaults: -t 00:15:00 -N 1
+### alloc_cpus.sh - Allocate Interactive CPU Nodes
 
-# Monitor a running job, waiting for its completion, while tailing its logfile.
-mon_job.sh job_id
+Allocates interactive CPU nodes on Perlmutter. All arguments are optional.
+
+| Argument | Description | Default |
+|----------|-------------|---------|
+| `-A account` | NERSC project account | User's default account |
+| `-N nodes` | Number of nodes | 1 |
+| `-t time` | Time limit (hh:mm:ss) | 00:15:00 |
+
+Examples:
+```bash
+alloc_cpus.sh                    # 1 node, 15 min, default account
+alloc_cpus.sh -t 00:30:00        # 1 node, 30 min
+alloc_cpus.sh -A m1234 -N 2      # specific account, 2 nodes
+```
+
+### mon_job.sh - Monitor Running Job
+
+Monitors a running job, waiting for completion while tailing its logfile.
+```bash
+mon_job.sh <job_id>
 ```
 
 ---
