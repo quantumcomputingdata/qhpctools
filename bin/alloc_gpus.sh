@@ -25,10 +25,9 @@ while getopts "A:N:G:t:" opt; do
   esac
 done
 
-# Build account argument only if provided
-ACCOUNT_ARG=""
-if [ -n "$ACCOUNT" ]; then
-  ACCOUNT_ARG="-A $ACCOUNT"
+# Use provided account or get default
+if [ -z "$ACCOUNT" ]; then
+  ACCOUNT=$(sacctmgr show user $USER format=defaultaccount -n | tr -d ' ')
 fi
 
 # Calculate total GPUs (simple example: NODES * GPUS_PER_NODE)
@@ -40,7 +39,7 @@ echo "GPUs per node: $GPUS_PER_NODE"
 echo "Total GPUs: $TOTAL_GPUS"
 echo "Time: $TIME"
 
-echo ... salloc -C gpu@hbm80g -q interactive -t $TIME $ACCOUNT_ARG -N $NODES -G $TOTAL_GPUS
+echo ... salloc -C gpu@hbm80g -q interactive -t $TIME -A $ACCOUNT -N $NODES -G $TOTAL_GPUS
 
 # Sample allocation command
-salloc -C gpu@hbm80g -q interactive -t $TIME $ACCOUNT_ARG -N $NODES -G $TOTAL_GPUS
+salloc -C gpu@hbm80g -q interactive -t $TIME -A $ACCOUNT -N $NODES -G $TOTAL_GPUS

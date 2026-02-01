@@ -25,20 +25,19 @@ while getopts "A:N:t:" opt; do
   esac
 done
 
-# Build account argument only if provided
-ACCOUNT_ARG=""
-if [ -n "$ACCOUNT" ]; then
-  ACCOUNT_ARG="-A $ACCOUNT"
+# Use provided account or get default
+if [ -z "$ACCOUNT" ]; then
+  ACCOUNT=$(sacctmgr show user $USER format=defaultaccount -n | tr -d ' ')
 fi
 
 echo "... allocating CPU nodes"
 echo "Nodes: $NODES"
 echo "Time: $TIME"
 
-echo ... salloc -C cpu -q $QUEUE -t $TIME $ACCOUNT_ARG -N $NODES
+echo ... salloc -C cpu -q $QUEUE -t $TIME -A $ACCOUNT -N $NODES
 
 # CPU allocation command (no -G, and no -C gpu)
-salloc -C cpu -q $QUEUE -t $TIME $ACCOUNT_ARG -N $NODES 
+salloc -C cpu -q $QUEUE -t $TIME -A $ACCOUNT -N $NODES 
 
 STATUS=$?
 
