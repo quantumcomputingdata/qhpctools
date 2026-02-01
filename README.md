@@ -8,7 +8,7 @@ This section is a work-in-progress.
 
 ---
 
-## Slurm / Perlmutter Quick Cheat Sheet
+## Slurm / NERSC Quick Cheat Sheet
 
 This repo uses **Slurm** on NERSC systems (e.g. Perlmutter).  
 Below are the most commonly used commands for submitting jobs, checking status, and inspecting job details.
