@@ -1,15 +1,15 @@
 #!/bin/sh
 
-ACCOUNT="m4976_g"
-
 # Default values
 NODES=1
 GPUS_PER_NODE=4
 TIME="00:15:00"
+ACCOUNT=""
 
 # Parse command-line options
-while getopts "N:G:t:" opt; do
+while getopts "A:N:G:t:" opt; do
   case $opt in
+    A) ACCOUNT=$OPTARG ;;
     N) NODES=$OPTARG ;;
     G) GPUS_PER_NODE=$OPTARG ;;
     t)
@@ -20,10 +20,16 @@ while getopts "N:G:t:" opt; do
         TIME="$OPTARG"
       fi
       ;;
-    *) echo "Usage: $0 [-N nodes] [-G gpus_per_node] [-t time]" >&2
+    *) echo "Usage: $0 [-A account] [-N nodes] [-G gpus_per_node] [-t time]" >&2
        exit 1 ;;
   esac
 done
+
+# Build account argument only if provided
+ACCOUNT_ARG=""
+if [ -n "$ACCOUNT" ]; then
+  ACCOUNT_ARG="-A $ACCOUNT"
+fi
 
 # Calculate total GPUs (simple example: NODES * GPUS_PER_NODE)
 TOTAL_GPUS=$((NODES * GPUS_PER_NODE))
@@ -34,7 +40,7 @@ echo "GPUs per node: $GPUS_PER_NODE"
 echo "Total GPUs: $TOTAL_GPUS"
 echo "Time: $TIME"
 
-echo ... salloc -C gpu@hbm80g -q interactive -t $TIME -A $ACCOUNT -N $NODES -G $TOTAL_GPUS
+echo ... salloc -C gpu@hbm80g -q interactive -t $TIME $ACCOUNT_ARG -N $NODES -G $TOTAL_GPUS
 
 # Sample allocation command
-salloc -C gpu@hbm80g -q interactive -t $TIME -A $ACCOUNT -N $NODES -G $TOTAL_GPUS
+salloc -C gpu@hbm80g -q interactive -t $TIME $ACCOUNT_ARG -N $NODES -G $TOTAL_GPUS

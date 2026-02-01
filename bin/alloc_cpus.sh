@@ -1,16 +1,16 @@
 #!/bin/sh
 
-ACCOUNT="m4976"
-
 # Default values for CPU allocation
 NODES=1
 TIME="00:15:00"
 #QUEUE="regular"
 QUEUE="debug --qos=debug"
+ACCOUNT=""
 
 # Parse command-line options
-while getopts "N:t:" opt; do
+while getopts "A:N:t:" opt; do
   case $opt in
+    A) ACCOUNT=$OPTARG ;;
     N) NODES=$OPTARG ;;
     t)
       # Normalize time format to hh:mm:ss
@@ -20,19 +20,25 @@ while getopts "N:t:" opt; do
         TIME="$OPTARG"
       fi
       ;;
-    *) echo "Usage: $0 [-N nodes] [-t time]" >&2
+    *) echo "Usage: $0 [-A account] [-N nodes] [-t time]" >&2
        exit 1 ;;
   esac
 done
+
+# Build account argument only if provided
+ACCOUNT_ARG=""
+if [ -n "$ACCOUNT" ]; then
+  ACCOUNT_ARG="-A $ACCOUNT"
+fi
 
 echo "... allocating CPU nodes"
 echo "Nodes: $NODES"
 echo "Time: $TIME"
 
-echo ... salloc -C cpu -q $QUEUE -t $TIME -A $ACCOUNT -N $NODES 
+echo ... salloc -C cpu -q $QUEUE -t $TIME $ACCOUNT_ARG -N $NODES
 
 # CPU allocation command (no -G, and no -C gpu)
-salloc -C cpu -q $QUEUE -t $TIME -A $ACCOUNT -N $NODES 
+salloc -C cpu -q $QUEUE -t $TIME $ACCOUNT_ARG -N $NODES 
 
 STATUS=$?
 
