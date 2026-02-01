@@ -1,6 +1,15 @@
 # Quantum-HPC Tools - qhpctools
 
-This repository provides a set of tools, specific to the integration of quantum computing with classical HPC systems. These tools in scripts, utilities, libraries, documentation, and much more that complement exeisting packages such as Qiskit, CUDA-Q, MPI, etc. by providing functionlity to manage complex workflows within an environment.
+This repository provides a set of tools, specific to the integration of quantum computing with classical HPC systems. These tools in scripts, utilities, libraries, documentation, and much more that complement existing packages such as Qiskit, CUDA-Q, MPI, etc. by providing functionlity to manage complex workflows within an environment.
+
+## Installation
+
+At the top level of your workspace, clone this repository and add the bin folder to your path (most likely added in your .bashrc file):
+```
+cd $HOME
+git clone https://github.com/quantumcomputingdata/qhpctools.git
+export PATH="$HOME/apps/qhpctools/bin:$HOME/bin"
+```
 
 ## Scripts
 
