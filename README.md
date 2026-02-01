@@ -4,7 +4,18 @@ This repository provides a set of tools, specific to the integration of quantum 
 
 ## Scripts
 
-This section is a work-in-progress.
+TThe **bin** directory contains several useful commands for working with Slurm on NERSC systems.
+```
+# Allocate some number of interactive GPUs, specified by number of nodes and GPUs per node and a time limit.
+# Note that the -G argument is number of GPUs per node, and NOT the total GPUs as with the "s" commands described below.
+alloc_gpus.sh       # arg defaults: -t 00:15:00 -N 1 -G 4
+
+# Allocate some number of interactive CPUs, specified by number of nodes and a time limit.
+alloc_cpus.sh       # arg defaults: -t 00:15:00 -N 1
+
+# Monitor a running job, waiting for its completion, while tailing its logfile.
+mon_job.sh job_id
+```
 
 ---
 
