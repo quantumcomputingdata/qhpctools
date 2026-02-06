@@ -2,6 +2,8 @@
 
 This repository provides a set of tools, specific to the integration of quantum computing with classical HPC systems. These tools in scripts, utilities, libraries, documentation, and much more that complement existing packages such as Qiskit, CUDA-Q, MPI, etc. by providing functionlity to manage complex workflows within an environment.
 
+This README also contains a "cheat sheet" for commands commonly used when working with HPC systems and SLURM.
+
 ## Installation
 
 At the top level of your workspace, clone this repository and add the bin folder to your path (most likely added in your .bashrc file):
