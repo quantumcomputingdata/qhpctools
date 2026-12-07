@@ -17,6 +17,17 @@ export PATH="$HOME/apps/qhpctools/bin:$HOME/bin"
 
 The **bin** directory contains several useful commands for working with Slurm on NERSC systems.
 
+### perlmutter_env.sh - Python, CUDA-Q and MPI setup after login
+
+Loads Python 3.14 and Cray MPICH, and lets CUDA-Q find the MPI library for multi-GPU (mgpu) runs. Source it (don't run it), for example as the last line of your .bashrc:
+```bash
+source $HOME/apps/qhpctools/bin/perlmutter_env.sh
+```
+Don't also `module load openmpi`: the Python 3.14 mpi4py is built on Cray MPICH. Check on a GPU node that MPI connects the ranks (should print `0 4` to `3 4`, not `0 1` four times):
+```bash
+srun -n 4 python -c "from mpi4py import MPI; print(MPI.COMM_WORLD.Get_rank(), MPI.COMM_WORLD.Get_size())"
+```
+
 ### alloc_gpus.sh - Allocate Interactive GPU Nodes
 
 Allocates interactive GPU nodes on Perlmutter. All arguments are optional.
